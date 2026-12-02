@@ -18,6 +18,10 @@ test('two devices share profile, progress and photos; offline drafts survive con
     await a.getByRole('button',{name:'Simpan profil',exact:true}).click();await synced(a);
     await a.goto('/#mission/1');await a.getByLabel('Kami sudah membaca petunjuk keamanan bersama.').check();
     await a.getByRole('button',{name:'Siap, mulai misi'}).click();await a.getByRole('tab',{name:/Catat/}).click();
+    const key = a.getByText('Kunci pendamping · buka setelah mencoba', { exact: true });
+    await expect(key.locator('..')).not.toHaveAttribute('open');
+    await key.click();
+    await expect(key.locator('..')).toHaveAttribute('open', '');
     await a.getByLabel('Apa yang kamu lihat?').fill('Jurnal dari perangkat A');
     await a.locator('#photo').setInputFiles('assets/icon-192.png');
     await expect(a.getByRole('img',{name:'Foto percobaan',exact:true})).toBeVisible();
@@ -52,13 +56,23 @@ test('the new ebook missions can be found and their journals sync', async ({ bro
     const a = await first.newPage();
     await login(a);
     await a.goto('/#explore');
-    await expect(a.locator('.mission-card')).toHaveCount(150);
+    await expect(a.locator('.mission-card')).toHaveCount(250);
     for (const category of [
       'Panas, Dingin & Perubahan Wujud',
       'Listrik & Sirkuit Mini',
       'Astronomi & Misi Antariksa',
       'Otak, Ingatan & Konsentrasi',
       'Tubuh Manusia & Cara Kita Bergerak',
+      'Dunia Hewan & Adaptasi',
+      'Sains Dapur & Tekstur Makanan',
+      'Laboratorium Kain, Kertas & Bahan',
+      'Detektif Sains & Misteri Jejak',
+      'Coding Tanpa Gadget',
+      'Peluang & Permainan Adil',
+      'Matematika Bentuk & Geometri',
+      'Peta, Skala & Navigasi',
+      'Kode Rahasia & Sandi',
+      'Detektif Data & Survei Mini',
     ]) {
       await a.getByRole('button', { name: category }).click();
       await expect(a.locator('.mission-card')).toHaveCount(10);
@@ -67,19 +81,28 @@ test('the new ebook missions can be found and their journals sync', async ({ bro
     const card = a.getByRole('img', { name: /Kartu warna/ });
     await expect(card).toBeVisible();
     await expect.poll(() => card.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
-    await a.goto('/#mission/150');
+    await a.goto('/#mission/231/steps');
+    const printable = a.getByRole('link', { name: 'Unduh kartu untuk dicetak' });
+    await expect(printable).toHaveAttribute('href', '/assets/misi-231.webp');
+    await expect.poll(() => a.evaluate(async () => !!(await caches.match('/assets/misi-231.webp')))).toBe(true);
+
+    await a.goto('/#mission/250');
     await a.getByLabel('Kami sudah membaca petunjuk keamanan bersama.').check();
     await a.getByRole('button', { name: 'Siap, mulai misi' }).click();
     await a.getByRole('tab', { name: /Catat/ }).click();
-    await a.getByLabel('Apa yang kamu lihat?').fill('Dua tangan membantu menahan gelas dasar.');
+    const key = a.getByText('Kunci pendamping · buka setelah mencoba', { exact: true });
+    await expect(key.locator('..')).not.toHaveAttribute('open');
+    await key.click();
+    await expect(key.locator('..')).toHaveAttribute('open', '');
+    await a.getByLabel('Apa yang kamu lihat?').fill('Tiga pilihan menggambar dan dua pilihan membaca.');
     await a.getByRole('button', { name: 'Tandai misi selesai' }).click();
     await a.getByRole('button', { name: 'Tutup', exact: true }).click();
     await synced(a);
 
     const b = await second.newPage();
     await login(b);
-    await b.goto('/#mission/150/journal');
-    await expect(b.getByLabel('Apa yang kamu lihat?')).toHaveValue('Dua tangan membantu menahan gelas dasar.');
+    await b.goto('/#mission/250/journal');
+    await expect(b.getByLabel('Apa yang kamu lihat?')).toHaveValue('Tiga pilihan menggambar dan dua pilihan membaca.');
     await expect(b.getByRole('button', { name: 'Misi selesai' })).toBeVisible();
   } finally {
     await first.close();
