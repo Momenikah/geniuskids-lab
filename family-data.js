@@ -11,7 +11,7 @@ export function validateFamily(value, { limits = true } = {}) {
     if (typeof profile.name !== 'string' || !profile.name.trim() || profile.name.length > 35 || !Number.isInteger(profile.age) || profile.age < 4 || profile.age > 17 || !plain(profile.entries)) fail('Nama atau usia profil tidak valid.');
     const entries = {};
     for (const [mission, entry] of Object.entries(profile.entries)) {
-      if (!/^(?:[1-9][0-9]?|100)$/.test(mission) || !plain(entry)) fail('Nomor misi atau jurnal tidak valid.');
+      if (!/^(?:[1-9][0-9]?|1[0-4][0-9]|150)$/.test(mission) || !plain(entry)) fail('Nomor misi atau jurnal tidak valid.');
       const clean = {};
       for (const [key, item] of Object.entries(entry)) {
         if (['prediction','observation','measurement','revision'].includes(key)) {

@@ -29,6 +29,8 @@ h1,h2,h3,p{margin-top:0}h1{font-size:34px;letter-spacing:-1.1px;line-height:1.2;
 
 /* Category colours */
 .cat-0{--tint:#dcf0ff}.cat-1{--tint:#ffe3f1}.cat-2{--tint:#ece6ff}.cat-3{--tint:#fff1c9}.cat-4{--tint:#ffe4dc}.cat-5{--tint:#e3e8ff}.cat-6{--tint:#fbf5c0}.cat-7{--tint:#dcf4e6}.cat-8{--tint:#d8f2f2}.cat-9{--tint:#fde9d4}
+.cat-10{--tint:#dff4ff}.cat-11{--tint:#fff0bd}.cat-12{--tint:#e7e5ff}.cat-13{--tint:#fce0ed}.cat-14{--tint:#dff4dc}
+.mission-reference{display:block;width:100%;max-width:36rem;height:auto;margin:16px auto;border-radius:12px}
 
 /* Home */
 .hero{min-height:326px;background:linear-gradient(120deg,#1462df,#2a7bf0);border-radius:22px;color:#fff;position:relative;overflow:hidden;display:flex;margin-bottom:24px}.hero-copy{padding:31px 38px;position:relative;z-index:1;width:58%}.pill{background:#ffffff25;border:1px solid #ffffff40;display:inline-block;border-radius:20px;padding:5px 12px;font-size:12px}.hero h2{font-size:42px;line-height:1.05;margin:16px 0 12px;letter-spacing:-1.5px}.hero em{font-style:normal;color:#ffda5c}.hero p{color:#dbe8ff;max-width:365px;font-size:14px;margin-bottom:18px}.hero .hero-next{font-size:12px;margin:10px 0 0;color:#c7dbff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
