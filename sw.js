@@ -1,5 +1,5 @@
-const CACHE='genius-kids-v10';
-const ASSETS=['/','/index.html','/style.css','/app.js','/auth.js','/sync.js','/family-data.js','/experiments.json','/manifest.webmanifest','/assets/logo.png','/assets/workshop.webp','/assets/icon-192.png','/assets/icon-512.png','/assets/DMSans-Regular.ttf','/assets/DMSans-Bold.ttf'];
+const CACHE='genius-kids-v12';
+const ASSETS=['/','/index.html','/style.css','/app.js','/auth.js','/family-data.js','/experiments.json','/manifest.webmanifest','/assets/logo.png','/assets/workshop.webp','/assets/icon-192.png','/assets/icon-512.png','/assets/DMSans-Regular.ttf','/assets/DMSans-Bold.ttf'];
 async function cacheApp() {
   const cache=await caches.open(CACHE);
   await cache.addAll(ASSETS);
